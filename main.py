@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 app = FastAPI()
 
-engine = create_engine("sqlite:///scans.db")
+engine = create_engine("sqlite:///./scans.db")
 Session = sessionmaker(bind=engine)
 Base = declarative_base()
 
@@ -143,3 +143,11 @@ def scan_site(url: str):
 
     except Exception as e:
         return {"error": str(e)}
+    import os 
+    if __name__== "__main__":
+        import uvicorn
+        uvicorn.run(  
+            "main:app", 
+            host="0.0.0.0",
+            port=int(os.envion.get("PORT",8000))
+        )
